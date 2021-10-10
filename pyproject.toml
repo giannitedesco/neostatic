@@ -1,0 +1,71 @@
+[project]
+name = 'neostatic'
+description = 'Simple static site generator for neocities'
+license = {text = 'GPLv3'}
+authors = [
+ {name = 'Gianni Tedesco', email = 'gianni@scaramanga.co.uk'},
+]
+classifiers = [
+  'Programming Language :: Python'
+]
+dependencies = [
+ 'jinja2',
+ 'markdown',
+ 'python-dateutil',
+ 'python-slugify',
+ 'requests[socks]',
+]
+readme = 'README.md'
+requires-python = '>=3.12'
+dynamic = ['version']
+
+[project.optional-dependencies]
+build = [
+ 'setuptools',
+ 'wheel',
+ 'build',
+ 'twine',
+]
+
+dev = [
+ 'mypy',
+ 'flake8',
+ 'flake8-pyproject',
+ 'types-Markdown',
+ 'types-PySocks',
+ 'types-python-dateutil',
+ 'types-python-slugify',
+ 'types-requests',
+]
+
+[build-system]
+requires = [
+ 'setuptools',
+ 'wheel',
+ 'setuptools_scm',
+]
+build-backend = 'setuptools.build_meta'
+
+[tool.setuptools]
+packages = [
+ 'neostatic',
+]
+
+[tool.setuptools.package-data]
+'neostatic' = ['py.typed']
+
+[tool.setuptools_scm]
+version_scheme = 'no-guess-dev'
+
+[tool.mypy]
+install_types = true
+non_interactive = true
+strict = true
+
+# requires the flake8-pyproject package
+[tool.flake8]
+exclude = [
+ 'build',
+ 'dist',
+ '.eggs',
+]
